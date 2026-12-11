@@ -1,0 +1,54 @@
+
+/* CampusBite login motion: restrained, smooth and accessible */
+@keyframes cbLoginBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes cbLoginCardIn {
+  0% { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(5px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes cbLoginGlow {
+  0%, 100% { opacity: .55; transform: translateX(-8%); }
+  50% { opacity: 1; transform: translateX(8%); }
+}
+#admin-login {
+  animation: cbLoginBackdrop .45s ease both;
+}
+#admin-login .login-shell {
+  animation: cbLoginCardIn .65s cubic-bezier(.2,.75,.25,1) both;
+  transform-origin: center;
+}
+#admin-login .login-shell:before {
+  background-size: 200% 100%;
+  animation: cbLoginGlow 6s ease-in-out infinite;
+}
+#admin-login .login-submit {
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+#admin-login .login-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(184,243,74,.16);
+  filter: brightness(1.04);
+}
+#admin-login .login-submit:active { transform: translateY(0) scale(.99); }
+.control-login-wrap {
+  animation: cbLoginBackdrop .45s ease both;
+}
+.control-login-card {
+  animation: cbLoginCardIn .65s cubic-bezier(.2,.75,.25,1) both;
+}
+.control-login-card .control-submit {
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+.control-login-card .control-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(184,243,74,.16);
+  filter: brightness(1.04);
+}
+.control-login-card .control-submit:active { transform: translateY(0) scale(.99); }
+@media (prefers-reduced-motion: reduce) {
+  #admin-login, #admin-login .login-shell, #admin-login .login-shell:before,
+  .control-login-wrap, .control-login-card { animation: none !important; }
+  #admin-login .login-submit, .control-login-card .control-submit { transition: none !important; }
+}

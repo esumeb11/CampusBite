@@ -1,0 +1,15 @@
+
+.cafe-admin-panel{margin:18px 0;padding:22px}.cafe-create-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:14px;align-items:end}.cafe-create-grid label{display:grid;gap:8px;color:var(--text-2);font-size:12px;font-weight:700}.cafe-create-grid input{width:100%;min-width:0;padding:12px 13px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--text);font:inherit}.cafe-demo-note{margin:16px 0 0;color:var(--text-3);font-size:12px;line-height:1.6}.cafe-table-wrap{width:100%;overflow-x:auto}.cafe-table{width:100%;border-collapse:collapse;min-width:760px}.cafe-table th,.cafe-table td{padding:13px 11px;text-align:left;border-bottom:1px solid var(--border);font-size:13px}.cafe-table th{color:var(--text-3);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.cafe-table code{color:var(--accent);font-size:12px}.cafe-table a{color:var(--accent)}.cafe-actions{display:flex;gap:6px}.cafe-status{display:inline-flex;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:700}.cafe-status.is-active{background:rgba(120,220,140,.12);color:#79dc91}.cafe-status.is-inactive{background:rgba(240,120,120,.12);color:#f08080}.cafe-empty{text-align:center!important;color:var(--text-3);padding:28px!important}@media(max-width:850px){.cafe-create-grid{grid-template-columns:1fr 1fr}.cafe-create-grid button{min-height:44px}}@media(max-width:520px){.cafe-admin-panel{padding:15px}.cafe-create-grid{grid-template-columns:1fr}.cafe-create-grid button{width:100%}}
+
+.cafe-qr{width:76px;height:76px;padding:4px;background:#fff;border-radius:7px;margin-bottom:7px}.cafe-qr img,.cafe-qr canvas{display:block;max-width:100%;height:auto!important}
+
+.cafe-qr-page{display:grid;gap:16px}
+.cafe-qr-card{display:flex;align-items:center;gap:26px;padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.cafe-qr-large{flex:0 0 230px;width:230px;height:230px;display:grid;place-items:center;padding:5px;box-sizing:border-box;background:#fff;border-radius:12px}
+.cafe-qr-large canvas,.cafe-qr-large img{display:block;max-width:100%;height:auto!important}
+.cafe-qr-copy{min-width:0}
+.cafe-qr-copy h2{margin:10px 0 8px}
+.cafe-qr-copy p{color:var(--text-2);font-size:13px;line-height:1.6}
+.cafe-qr-copy code{color:var(--accent)}
+.cafe-qr-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:650px){.cafe-qr-card{flex-direction:column;align-items:flex-start}.cafe-qr-large{align-self:center}}

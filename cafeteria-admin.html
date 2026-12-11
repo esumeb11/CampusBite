@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d10">
+  <meta name="description" content="CampusBite Super Admin cafeteria control center">
+  <title>CampusBite — Cafeteria Control Center</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/cafeterias.css">
+  <link rel="stylesheet" href="css/login-motion.css">
+  <link rel="stylesheet" href="css/cafeteria-control.css">
+  <link rel="stylesheet" href="css/glass-theme.css">
+
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+    .pw-wrap { position: relative; }
+    .pw-wrap input { padding-right: 64px; }
+    .pw-toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: #b8f34a; font: 600 12px 'DM Sans', sans-serif; cursor: pointer; padding: 8px; }
+  </style>
+</head>
+
+<body class="cafe-control-body">
+
+  <main class="cafe-control-shell">
+
+    <!-- HEADER -->
+    <header class="cafe-control-topbar">
+
+      <div class="cafe-control-brand" aria-label="CampusBite Super Admin Control Center">
+        <span class="cafe-control-mark">✦</span>
+
+        <span>
+          <strong>CampusBite</strong>
+          <small>SUPER ADMIN CONTROL CENTER</small>
+        </span>
+      </div>
+
+      <div class="cafe-control-top-actions">
+        <button class="btn btn-ghost btn-sm" id="control-logout" type="button">
+          Log out
+        </button>
+      </div>
+
+    </header>
+
+    <!-- SUPER ADMIN LOGIN -->
+    <section id="control-login" class="control-login-wrap">
+
+      <form id="control-login-form" class="control-login-card">
+
+        <div class="control-icon">♙</div>
+
+        <p class="eyebrow">RESTRICTED ACCESS</p>
+
+        <h1>Super Admin</h1>
+
+        <p>
+          Sign in to create and manage CampusBite cafeteria accounts.
+        </p>
+
+        <label for="control-email">Username or email</label>
+
+        <input
+          id="control-email"
+          type="text"
+          autocomplete="username"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+          placeholder="Enter your Super Admin username"
+        >
+
+        <label for="control-password">Password</label>
+
+        <input
+          id="control-password"
+          type="password"
+          autocomplete="current-password"
+          required
+          placeholder="Enter your password"
+        >
+
+        <button class="btn btn-primary control-submit" type="submit">
+          Open control center <span>→</span>
+        </button>
+
+        <p id="control-login-error" class="control-error" role="alert"></p>
+
+        <small class="control-demo-hint">
+          Demo credentials: esu101@campusbite.admin or admin@campusbite.local / Bite@2026
+        </small>
+
+        <small class="control-demo-hint">
+          Cafeteria manager? <a href="index.html">Open the kitchen dashboard</a>
+        </small>
+
+      </form>
+
+    </section>
+
+    <!-- SUPER ADMIN CONTROL CENTER -->
+    <section id="control-app" hidden>
+
+      <!-- WELCOME -->
+      <div class="control-welcome">
+
+        <div>
+          <p class="eyebrow">PLATFORM MANAGEMENT</p>
+
+          <h1>Cafeteria Control Center</h1>
+
+          <p>
+            Create separate accounts and manage each cafeteria from one place.
+          </p>
+        </div>
+
+        <div class="control-admin-pill">
+          <span></span> Super Admin access
+        </div>
+
+      </div>
+
+      <!-- STATISTICS -->
+      <div class="control-stats" id="control-stats"></div>
+
+      <!-- CREATE CAFETERIA -->
+      <section class="control-panel control-create-panel">
+
+        <div class="control-panel-heading">
+
+          <div>
+            <p class="eyebrow">NEW LOCATION</p>
+
+            <h2>Add a cafeteria</h2>
+
+            <p>Create a unique login for a cafeteria manager.</p>
+          </div>
+
+          <span class="control-heading-icon">＋</span>
+
+        </div>
+
+        <form id="control-create-form" class="control-create-form">
+
+          <label>
+            Cafeteria name
+
+            <input
+              name="name"
+              required
+              maxlength="60"
+              placeholder="e.g. Main Campus Cafeteria"
+            >
+          </label>
+
+          <label>
+            Manager username
+
+            <input
+              name="username"
+              required
+              minlength="3"
+              maxlength="30"
+              autocomplete="off"
+              placeholder="e.g. maincafeteria"
+            >
+          </label>
+
+          <label>
+            Temporary password
+
+            <input
+              name="password"
+              type="password"
+              required
+              minlength="4"
+              autocomplete="new-password"
+              placeholder="At least 4 characters"
+            >
+          </label>
+
+          <label>Short description (optional)
+            <input name="description" maxlength="240" placeholder="Describe the cafeteria briefly">
+          </label>
+
+          <label>Location / building (optional)
+            <input name="location" maxlength="100" placeholder="e.g. Block B, ground floor">
+          </label>
+
+          <label>Opening hours (optional)
+            <input name="hours" maxlength="100" placeholder="e.g. Mon–Sat · 7:30 AM–8 PM">
+          </label>
+
+          <label>Contact (optional)
+            <input name="contact" maxlength="80" placeholder="Phone or contact name">
+          </label>
+
+          <button class="btn btn-primary" type="submit">
+            ＋ Create cafeteria account
+          </button>
+
+        </form>
+
+
+      </section>
+
+      <!-- REGISTERED CAFETERIAS -->
+      <section class="control-panel">
+
+        <div class="control-panel-heading control-list-heading">
+
+          <div>
+            <p class="eyebrow">YOUR LOCATIONS</p>
+
+            <h2>Registered cafeterias</h2>
+
+            <p id="control-list-subtitle">
+              Manage access, details and student menu links.
+            </p>
+          </div>
+
+          <div class="control-search">
+
+            <svg class="control-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+
+            <input
+              id="control-search"
+              type="search"
+              placeholder="Search cafeterias..."
+            >
+
+          </div>
+
+        </div>
+
+        <div
+          id="control-cafeteria-list"
+          class="control-cafeteria-list"
+        ></div>
+
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="control-footer">
+
+        CampusBite · Cafeteria Control Center
+
+        <span>Platform administration</span>
+
+      </footer>
+
+    </section>
+
+  </main>
+
+  <!-- NOTIFICATION -->
+  <div
+    id="control-toast"
+    class="control-toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cafeteria-control.js"></script>
+
+</body>
+</html>
